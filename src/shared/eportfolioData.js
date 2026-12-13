@@ -44,7 +44,7 @@ export const cv = {
     ["Communication", "Experience communicating with technical teams, vendors and stakeholders through technical discussions, radio and email."],
   ],
   education: [
-    { title: "Bachelor of Engineering (Software & Mechatronics)", institution: "University of Technology Sydney (UTS)", period: "January 2024 – December 2027", detail: "Coursework includes Secure Software Development, Computer Networking, Embedded Systems and AI Applications." },
+    { title: "Bachelor of Engineering (Software & Mechatronics)", institution: "University of Technology Sydney (UTS)", period: "January 2024 – Expected 2028 (provisional)", detail: "Coursework includes Secure Software Development, Computer Networking, Embedded Systems and AI Applications." },
     { title: "CompTIA Network+ / Security+ Studies", period: "February 2025 – July 2025", detail: "Developed knowledge in network configuration, security principles and threat mitigation." },
   ],
 }

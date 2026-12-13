@@ -1,50 +1,7 @@
-import { Link, useLocation } from "react-router-dom"
-import { ArrowUpRight, ChevronDown, Menu } from "lucide-react"
+import { NavLink, Link } from 'react-router-dom'
+import { links } from '../shared/portfolioContent'
 
-const primaryLinks = [
-  { name: "Home", href: "/" },
-  { name: "Projects", href: "/portfolio" },
-  { name: "Experience", href: "/cv" },
-]
-
-const portfolioLinks = [
-  { name: "CV", href: "/cv" },
-  { name: "Cover Letter", href: "/cover-letter" },
-  { name: "Reflections", href: "/reflections" },
-]
-
-export function Navigation() {
-  const location = useLocation()
-  const home = location.pathname === "/"
-
-  return (
-    <header className="site-header">
-      <nav className="nav-island" aria-label="Primary navigation">
-        <Link to="/" className="brand-mark" aria-label="Tarun Patel, home">
-          <span>TP</span>
-          <i />
-        </Link>
-
-        <div className="nav-links" aria-label="Main links">
-          {primaryLinks.map((item) => <Link key={item.name} to={item.href}>{item.name}</Link>)}
-          <details className="nav-menu">
-            <summary>ePortfolio <ChevronDown size={13} /></summary>
-            <div>{portfolioLinks.map((item) => <Link key={item.name} to={item.href}>{item.name}</Link>)}</div>
-          </details>
-        </div>
-
-        <a className="nav-cta" href={home ? "#contact" : "/#contact"}><span>Let's talk</span> <ArrowUpRight size={14} /></a>
-
-        <details className="mobile-nav">
-          <summary aria-label="Open navigation"><Menu size={19} /></summary>
-          <div>
-            {[...primaryLinks, ...portfolioLinks].map((item) => <Link key={item.name} to={item.href}>{item.name}</Link>)}
-            <a href={home ? "#contact" : "/#contact"}>Contact</a>
-          </div>
-        </details>
-      </nav>
-    </header>
-  )
+const nav = [['Work', '/portfolio'], ['Experience', '/experience'], ['Research', '/research'], ['About', '/about'], ['Contact', '/contact']]
+export default function Navigation() {
+  return <header className="site-header"><nav className="nav shell" aria-label="Primary navigation"><Link className="brand" to="/">TP<span>.</span></Link><div className="desktop-nav">{nav.map(([label, href]) => <NavLink key={href} to={href}>{label}</NavLink>)}</div><a className="nav-resume" href={links.resume} download>Download resume ↗</a><details className="mobile-nav"><summary>Menu</summary><div>{nav.map(([label, href]) => <NavLink key={href} to={href} onClick={e => e.currentTarget.closest('details').removeAttribute('open')}>{label}</NavLink>)}<a href={links.resume} download>Download resume ↗</a></div></details></nav></header>
 }
-
-export default Navigation

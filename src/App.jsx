@@ -1,29 +1,18 @@
-import { Routes, Route } from "react-router-dom";
-import Navigation from "./components/Navigation";
-import SmoothScroll from "./components/SmoothScroll";
-import RevealMotion from "./components/RevealMotion";
-import Home from "./pages/Home";
-import Portfolio from "./pages/Portfolio";
-import CV from "./pages/CV";
-import CoverLetter from "./pages/CoverLetter";
-import Reflections from "./pages/Reflections";
-import Connect from "./pages/Connect";
+import { useEffect } from 'react'
+import { Link, Route, Routes, useLocation } from 'react-router-dom'
+import Navigation from './components/Navigation'
+import { ContactSection, Footer, Timeline } from './components/PortfolioUI'
+import { experience, graduationYear, projects } from './shared/portfolioContent'
+import Home from './pages/Home'
+import Portfolio from './pages/Portfolio'
+import Project from './pages/Project'
+import CV from './pages/CV'
+import CoverLetter from './pages/CoverLetter'
+import Reflections from './pages/Reflections'
 
-export default function App() {
-  return (
-    <>
-      <SmoothScroll />
-      <RevealMotion />
-      <Navigation />
-      <Routes>
-        <Route path="/" element={<Home />} />
-        <Route path="/portfolio" element={<Portfolio />} />
-        <Route path="/cv" element={<CV />} />
-        <Route path="/cover-letter" element={<CoverLetter />} />
-        <Route path="/reflections" element={<Reflections />} />
-        <Route path="/connect" element={<Connect />} />
-        <Route path="*" element={<Home />} />
-      </Routes>
-    </>
-  );
-}
+function SimplePage({ eyebrow, title, children }) { return <main className="shell page simple-page"><p className="eyebrow">{eyebrow}</p><h1>{title}<span>.</span></h1>{children}</main> }
+function Experience() { return <SimplePage eyebrow="PROFESSIONAL EXPERIENCE" title="Engineering in practice"><Timeline items={experience} /><div className="involvement"><p className="eyebrow">UNIVERSITY INVOLVEMENT</p><div><h3>UTS Rocketry</h3><p>Work on launch and landing PCBs and related software with the UTS Rocketry team.</p><Link to="/projects/uts-rocketry">View project ↗</Link></div></div></SimplePage> }
+function About() { return <SimplePage eyebrow="ABOUT / TARUN PATEL" title="The whole system"><div className="prose"><p>I’m a Software and Mechatronics Engineering student at the University of Technology Sydney, with experience across software, electronics and the systems that bring them together. My expected completion is {graduationYear}, provisional.</p><p>I have worked professionally in the space industry as an Electronics Engineer, contributed to UTS Rocketry, founded Vaylo Technologies and worked in Sydney Light Rail construction environments. These experiences have shown me the value of clear communication, careful testing and understanding how individual parts fit into a wider system.</p><p>I enjoy designing, building, testing and integrating complete engineering systems, from hardware and embedded software through to the tools and infrastructure around them.</p></div></SimplePage> }
+function Research() { return <SimplePage eyebrow="RESEARCH & WRITING" title="Notes from the work"><div className="article-list"><Link to="/projects/market-data-analytics"><span className="mono">DATA ANALYSIS / RESEARCH</span><h3>Market Data Visualization & Analysis</h3><span>↗</span></Link><Link to="/reflections"><span className="mono">PROFESSIONAL PRACTICE</span><h3>Reflections on engineering practice</h3><span>↗</span></Link></div></SimplePage> }
+function Metadata() { const { pathname } = useLocation(); useEffect(() => { const slug = pathname.split('/')[2]; const project = projects.find(p => p.slug === slug); const titles = { '/': 'Multidisciplinary Engineering', '/portfolio': 'Engineering Work', '/experience': 'Experience', '/about': 'About', '/research': 'Research & Writing', '/contact': 'Contact', '/connect': 'Contact', '/cv': 'Curriculum Vitae', '/cover-letter': 'Cover Letter', '/reflections': 'Professional Practice Reflections' }; const title = `${project?.title || titles[pathname] || 'Portfolio'} | Tarun Patel`; const description = project?.description || 'Tarun Patel is a multidisciplinary engineering student working across electronics, embedded systems, software and systems integration in Sydney.'; document.title = title; for (const [selector, content] of [['meta[name="description"]', description], ['meta[property="og:title"]', title], ['meta[property="og:description"]', description], ['meta[property="og:url"]', `https://tarunpatel03.github.io${pathname}`]]) { document.querySelector(selector)?.setAttribute('content', content) } window.scrollTo(0, 0) }, [pathname]); return null }
+export default function App() { return <><a className="skip-link" href="#main-content">Skip to content</a><Metadata /><Navigation /><div id="main-content"><Routes><Route path="/" element={<Home />} /><Route path="/portfolio" element={<Portfolio />} /><Route path="/projects/:slug" element={<Project />} /><Route path="/experience" element={<Experience />} /><Route path="/research" element={<Research />} /><Route path="/about" element={<About />} /><Route path="/contact" element={<ContactSection />} /><Route path="/connect" element={<ContactSection />} /><Route path="/cv" element={<CV />} /><Route path="/cover-letter" element={<CoverLetter />} /><Route path="/reflections" element={<Reflections />} /><Route path="*" element={<SimplePage eyebrow="404" title="Page not found"><Link to="/">Return home ↗</Link></SimplePage>} /></Routes></div><Footer /></> }
